@@ -5,8 +5,8 @@ Aider y Ollama. Sustituye a la versión anterior, que tenía errores que impedí
 completar la instalación en una máquina limpia (detalle al final, sección
 "Qué se corrigió").
 
-**Máquina objetivo:** Windows 11 x64 **24H2 o superior** (22H2 y 23H2 ya no
-reciben soporte de Microsoft), Intel Core i7-1255U (sin tarjeta gráfica
+**Máquina objetivo:** Windows 11 x64 **24H2 o superior** (en las ediciones
+Home/Pro, 22H2 y 23H2 ya no reciben soporte de Microsoft), Intel Core i7-1255U (sin tarjeta gráfica
 dedicada), 40 GB de RAM, SSD ~1 TB.
 
 ---
@@ -14,8 +14,9 @@ dedicada), 40 GB de RAM, SSD ~1 TB.
 ## 0. Qué esperar antes de empezar (léelo, evita decepciones)
 
 - **Todo corre en el procesador (CPU).** Esta máquina no tiene tarjeta gráfica
-  utilizable para IA: la gráfica integrada Intel Iris Xe existe, pero Ollama la
-  deshabilita por defecto porque resulta *más lenta* que la CPU.
+  utilizable para IA: la gráfica integrada Intel Iris Xe existe, pero Ollama no
+  la aprovecha (su soporte para gráficas integradas es experimental y en una
+  iGPU no aporta velocidad — puede incluso rendir peor que la CPU).
 - **La espera larga no es generar la respuesta, es "leer" tu proyecto.**
   Aider le manda al modelo un resumen del proyecto completo antes de cada
   petición. En CPU, digerir esa entrada (el *prefill*) puede tardar minutos la
@@ -48,6 +49,8 @@ $ErrorActionPreference = 'Stop'
 $libresGB = [math]::Round((Get-PSDrive -Name C).Free / 1GB, 1)
 "Espacio libre en C: $libresGB GB"
 if ($libresGB -lt 30) { throw "Se necesitan al menos 30 GB libres en C:" }
+# (Si vas a guardar los modelos en OTRA unidad con OLLAMA_MODELS — ver paso 4 —
+#  aplica este chequeo a esa unidad en vez de C:)
 
 # Conectividad con el servidor real de descargas de modelos (HTTPS, no ping)
 $conexion = Test-NetConnection -ComputerName 'registry.ollama.ai' -Port 443 -WarningAction SilentlyContinue
@@ -77,17 +80,23 @@ winget install --id Ollama.Ollama $flags
 # Opcional (editor; no es necesario para Aider):
 winget install --id Microsoft.VisualStudioCode $flags
 
-# Recargar el PATH en esta misma sesión, incluyendo la carpeta donde pipx
-# instalará aider (%USERPROFILE%\.local\bin):
+# Recargar el PATH en esta misma sesión. OJO: el instalador de Python vía
+# winget NO se agrega solo al PATH (limitación conocida del paquete), así que
+# su carpeta se añade aquí a mano, junto con la de pipx (%USERPROFILE%\.local\bin):
+$rutaPython = "$env:LOCALAPPDATA\Programs\Python\Python312"
 $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' +
             [Environment]::GetEnvironmentVariable('Path','User') + ';' +
+            "$rutaPython;$rutaPython\Scripts;" +
             "$env:USERPROFILE\.local\bin"
 
-# Verificar que 'python' es el recién instalado y no el acceso directo de la
-# Microsoft Store (un señuelo de Windows 11 que abre la tienda en vez de Python):
+# Verificar que 'python' existe y no es el acceso directo de la Microsoft
+# Store (un señuelo de Windows 11 que abre la tienda en vez de Python):
 $py = (Get-Command python -ErrorAction SilentlyContinue).Source
-if (-not $py -or $py -like '*WindowsApps*') {
-    throw "El comando 'python' apunta al señuelo de la Store. Desactívalo en: Configuración > Aplicaciones > Configuración avanzada de aplicaciones > Alias de ejecución de aplicaciones (apaga los dos de 'python'), cierra y reabre la consola, y repite este paso."
+if (-not $py) {
+    throw "No se encontró python. Comprueba que exista la carpeta $rutaPython (si instalaste otra versión, ajusta la ruta de arriba) y repite este bloque."
+}
+if ($py -like '*WindowsApps*') {
+    throw "El comando 'python' apunta al señuelo de la Store. Desactívalo en: Configuración > Aplicaciones > Configuración avanzada de aplicaciones > Alias de ejecución de aplicaciones (apaga los dos de 'python'), y repite SOLO este bloque en esta misma consola."
 }
 "Herramientas base: OK ($py)"
 ```
@@ -104,9 +113,16 @@ python -m pipx ensurepath
 python -m pipx install aider-chat --force
 
 # Git necesita saber quién firma los cambios; sin esto, TODO commit falla
-# en una máquina nueva. Sustituye nombre y correo por los tuyos:
+# en una máquina nueva. EDITA las dos líneas con tus datos reales:
 if (-not (git config --global user.name))  { git config --global user.name  "Tu Nombre" }
 if (-not (git config --global user.email)) { git config --global user.email "tu@correo.com" }
+# Freno de seguridad: si pegaste el bloque sin editarlo, esto te detiene aquí
+# (evita que todos tus commits queden firmados con una identidad falsa):
+if ((git config --global user.name) -eq 'Tu Nombre') {
+    git config --global --unset user.name
+    git config --global --unset user.email
+    throw "Edita el bloque con tu nombre y correo reales y vuelve a ejecutarlo."
+}
 
 # Verificación de binarios (si alguno falla aquí, no sigas)
 git --version
