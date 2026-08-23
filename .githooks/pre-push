@@ -1,0 +1,22 @@
+#!/bin/sh
+# Bloquea el push si el árbol que se sube contiene texto de la lista privada de patrones.
+# La lista NO vive en este repo (es pública): está en ~/.claude/private/patrones-empresa.txt,
+# una expresión regular por línea (insensible a mayúsculas). Si no existe, avisa y no bloquea.
+# Activar una vez por clon:  git config core.hooksPath .githooks
+LIST="$HOME/.claude/private/patrones-empresa.txt"
+if [ ! -f "$LIST" ]; then
+  echo "pre-push: no hay lista privada en $LIST; push sin escaneo." >&2
+  exit 0
+fi
+PAT=$(grep -v '^\s*#' "$LIST" | grep -v '^\s*$' | paste -sd '|' -)
+fail=0
+while read local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  hits=$(git grep -i -n -E "$PAT" "$local_sha" -- . 2>/dev/null)
+  if [ -n "$hits" ]; then
+    echo "PUSH BLOQUEADO: contenido privado en $local_ref ($local_sha):"
+    echo "$hits" | head -20
+    fail=1
+  fi
+done
+exit $fail

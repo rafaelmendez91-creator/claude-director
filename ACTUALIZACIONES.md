@@ -25,6 +25,9 @@ instalación"; si es menor que la de aquí, aplica todo lo que falte.
   dos caminos cuando el equipo crezca (asiento por persona o pago por consumo).
 - **CLAUDE.md**: si el director pega una contraseña en el chat, el asistente
   no la usa, le pide escribirla en el servicio y cambiarla.
+- **`.githooks/pre-push`**: filtro que bloquea subir al repositorio cualquier
+  texto de una lista privada de nombres (`~/.claude/private/patrones-empresa.txt`,
+  fuera del repo). La skill `sincroniza` lo activa con `core.hooksPath`.
 
 ---
 

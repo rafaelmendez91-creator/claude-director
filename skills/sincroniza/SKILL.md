@@ -39,6 +39,10 @@ una vez.
 
 **Paso 3B — Si SÍ existe (máquina ya configurada antes):**
 - `git pull` en esa carpeta.
+- `git config core.hooksPath .githooks` (activa el filtro que impide subir al
+  repositorio texto de la lista privada `~/.claude/private/patrones-empresa.txt`;
+  si la lista no existe, el filtro avisa y no bloquea). Hazlo también en el
+  paso 3A justo después de clonar.
 - Lee `ACTUALIZACIONES.md` completo y compara la versión más reciente ahí
   contra la que tienes anotada en "Datos de esta instalación".
 - Si hay diferencia, RE-APLICA lo que cambió (vuelve a copiar `CLAUDE.md` y
