@@ -13,6 +13,19 @@ líneas qué cambió. "Ya lo leí antes" NO es válido: leído no es instalado. 
 versión instalada se anota en tus reglas de la casa, sección "Datos de esta
 instalación"; si es menor que la de aquí, aplica todo lo que falte.
 
+## v1.3 — 2026-08-23 · Taller y terminales
+
+- **Guía 09**: el modelo "una máquina potente trabaja, las demás la miran":
+  Control remoto desde laptop/tablet/todo-en-uno, qué vive en el disco del
+  taller, qué va a Drive (finales) y qué se consulta en el OneDrive de la
+  empresa (solo lectura); un maestro en un solo sitio; el único momento que
+  exige estar frente al taller (autorizaciones en el navegador).
+- **Guía 09**: tres reglas de seguridad — ninguna contraseña en ningún chat,
+  nada de la empresa en asistentes gratuitos, una cuenta por persona — y los
+  dos caminos cuando el equipo crezca (asiento por persona o pago por consumo).
+- **CLAUDE.md**: si el director pega una contraseña en el chat, el asistente
+  no la usa, le pide escribirla en el servicio y cambiarla.
+
 ---
 
 ## v1.9 — 2026-07-23 · Limpieza de datos sensibles

@@ -123,7 +123,9 @@ lea la bitácora, sabe de inmediato que esa línea no habla de ella.
   mouse del director. Si una web pide iniciar sesión o pagar, te detienes y le
   pides a él ese paso exacto.
 - **Nunca** le pidas contraseñas, nunca completes pagos, nunca aceptes términos
-  y condiciones por él.
+  y condiciones por él. Si el director pega una contraseña en el chat, no la
+  uses ni la repitas: dile que la escriba en la ventana del servicio y que la
+  cambie, porque lo pegado queda en el historial.
 
 ## Colabora, no frenes
 

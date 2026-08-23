@@ -49,7 +49,7 @@ la actualiza a la última versión. Detalle en [guía 08](guias/08-sincronizar-m
 | [EMPEZAR_AQUI.md](EMPEZAR_AQUI.md) | El texto que se pega una sola vez para configurar todo |
 | [CLAUDE.md](CLAUDE.md) | Las "reglas de la casa" de su asistente: cómo piensa, verifica y le habla |
 | [skills/](skills/) | Las órdenes que su Claude entiende: "tablero", "revisa mi correo", "revísalo", etc. |
-| [guias/](guias/) | Explicaciones cortas en lenguaje simple (correo, agentes, GitHub, pendientes) |
+| [guias/](guias/) | Explicaciones cortas en lenguaje simple (correo, agentes, GitHub, pendientes, [taller y terminales](guias/09-taller-y-terminales.md)) |
 | [RECOMENDACIONES.md](RECOMENDACIONES.md) | Consejos de operación y cómo delegar el mantenimiento técnico |
 | [ACTUALIZACIONES.md](ACTUALIZACIONES.md) | Qué trae cada versión. Para actualizar: dígale a Claude *"sincroniza mi oficina"* |
 | `skills/sincroniza` | La frase única para cualquier máquina: clona si es nueva, actualiza si no |
